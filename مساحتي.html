@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مساحتي</title>
+<meta name="claude:search" content="تطبيق مساحتي لتصميم الديكور الداخلي. ترفع صورة غرفتك فيحلل الإضاءة والألوان، ثم يقترح ألوان جدران وأثاثاً وإضاءة وديكوراً، مع معاينة وقائمة مشتريات وتصاميم محفوظة. يشبه تطبيقات تصميم المنازل بالذكاء الاصطناعي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFEBE1;--card:#FBF9F4;--ink:#2B3A32;--mute:#6F7B73;--sage:#7F9A82;--sage2:#B7C7B5;--clay:#B5694A;--line:#DDD7C8;--bar:#7F9A82;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D2520;--card:#27312B;--ink:#EDE9DF;--mute:#A3AEA6;--sage:#9DB8A0;--sage2:#4A5C4E;--clay:#D98C6C;--line:#3A463E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1D2520;--card:#27312B;--ink:#EDE9DF;--mute:#A3AEA6;--sage:#9DB8A0;--sage2:#4A5C4E;--clay:#D98C6C;--line:#3A463E;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.6;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:26px;font-weight:800}h2{font-size:20px;font-weight:800;margin:4px 0 12px}h3{font-size:16px;font-weight:700;margin:16px 0 8px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.logo{font-weight:800;font-size:24px;color:var(--sage)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#C9A98A,#B5694A);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px}
+.hero h1{font-size:22px;line-height:1.5;margin-bottom:14px}
+.btn{display:inline-block;border:0;border-radius:14px;padding:12px 20px;font:700 16px Tajawal,sans-serif;background:var(--sage);color:#fff;cursor:pointer;width:auto}
+.btn.full{width:100%}.btn.ghost{background:transparent;color:var(--sage);border:1.5px solid var(--sage)}
+.hero .btn{background:#fff;color:var(--clay)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 8px;text-align:center;font:700 15px Tajawal,sans-serif;color:var(--ink);cursor:pointer}
+.tile svg{width:36px;height:36px;display:block;margin:0 auto 6px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.drop{border:2px dashed var(--sage);border-radius:18px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);cursor:pointer;overflow:hidden;background:var(--card)}
+.drop img{width:100%;height:220px;object-fit:cover;display:block}
+.row{display:flex;gap:10px}.row>*{flex:1}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+input[type=number]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;font:500 16px Tajawal,sans-serif}
+.warn{background:#F6E3D8;color:#7A3B20;border-radius:14px;padding:12px;margin:12px 0;font-weight:500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{background:#4A3128;color:#F3C9B4}}
+.sw{display:flex;gap:10px;margin:6px 0 4px}.sw i{width:44px;height:44px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font:700 14px Tajawal,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bars b{width:100%;background:var(--bar);border-radius:8px 8px 0 0;display:block}
+.bars span{font-size:12px;color:var(--mute);margin-top:4px;position:relative;top:22px}
+.bars+.cap{height:26px}
+ul.tips{padding-inline-start:20px}ul.tips li{margin-bottom:6px}
+.prev{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.prev svg{display:block;width:100%;height:auto}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item input{width:20px;height:20px;accent-color:var(--sage)}
+.item .n{flex:1}.item .p{font-weight:700;color:var(--clay)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini div{border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:1;background-size:cover;background-position:center;cursor:pointer}
+.mini small{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.5);color:#fff;font-size:11px;text-align:center;padding:2px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:480px;margin:0 auto;display:flex}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--mute);font:700 12px Tajawal,sans-serif;padding:6px 0}
+nav a[aria-current=page]{color:var(--sage)}
+nav svg{width:24px;height:24px;display:block;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:1.8}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+a:focus-visible,button:focus-visible,input:focus-visible,.drop:focus-visible,.tile:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.toast{position:fixed;inset:auto 0 84px 0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:9}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav aria-label="التنقل"><div>
+<a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+<a href="#scan" data-r="scan"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>مسح الغرفة</a>
+<a href="#results" data-r="results"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>التحليل</a>
+<a href="#recs" data-r="recs"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>التوصيات</a>
+<a href="#saved" data-r="saved"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>محفوظاتي</a>
+</div></nav>
+<script>
+const $=s=>document.querySelector(s);
+const S={img:null,L:4,W:4,an:null,style:'modern',ok:true};
+let store={designs:[],cart:[]};
+try{const t=localStorage.getItem('masahati');if(t)store=JSON.parse(t)}catch(e){}
+const persist=()=>{try{localStorage.setItem('masahati',JSON.stringify(store))}catch(e){}};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)};
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+
+const STY={
+modern:{n:'عصري',wall:'#E7E3DC',floor:'#C9B79C',sofa:'#9AA0A3',items:[['كنبة رمادية ثلاثية',2400],['طاولة قهوة خشب دائرية',650],['رف جداري عائم',320]],decor:'لوحات بخطوط بسيطة ونبتة واحدة كبيرة'},
+natural:{n:'طبيعي',wall:'#B9C8B5',floor:'#B98F62',sofa:'#C8B79A',items:[['كنبة قماش بيج',2200],['باركيه جدار خشبي (م²)',180],['سلة تخزين من القش',150]],decor:'نباتات متعددة وسجادة من الجوت ومخدات كتان'},
+classic:{n:'كلاسيكي',wall:'#E8DCC8',floor:'#8B6A4A',sofa:'#7A5C48',items:[['كنبة جلد بني',3200],['مرآة بإطار ذهبي',480],['ستائر مخمل',700]],decor:'إطارات مذهبة ومزهريات وسجادة بنقوش'},
+};
+const LIGHT=[['إضاءة خافتة','أضف مصادر إضاءة جانبية بدرجة 3000K وافتح الستائر أثناء النهار.'],['إضاءة متوازنة','إضاءتك جيدة، أضف إضاءة موضعية لزاوية القراءة.'],['إضاءة قوية','استخدم ستائر شفافة لتخفيف الوهج وإضاءة دافئة مساءً.']];
+
+function analyze(img){
+ const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(img,0,0,64,64);
+ const d=x.getImageData(0,0,64,64).data;let n=0,sl=0,sl2=0,sr=0,sb=0,ss=0;const bk={};
+ for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],l=.299*r+.587*g+.114*b;n++;sl+=l;sl2+=l*l;sr+=r;sb+=b;
+  ss+=(Math.max(r,g,b)-Math.min(r,g,b))/255;const k=(r>>5)+','+(g>>5)+','+(b>>5);(bk[k]=bk[k]||[0,0,0,0]);const o=bk[k];o[0]++;o[1]+=r;o[2]+=g;o[3]+=b}
+ const m=sl/n,sd=Math.sqrt(sl2/n-m*m);
+ const cols=Object.values(bk).sort((a,b)=>b[0]-a[0]).map(o=>[o[1]/o[0],o[2]/o[0],o[3]/o[0]]);
+ const pal=[];for(const c of cols){if(pal.every(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])>45))pal.push(c);if(pal.length==5)break}
+ return{lum:m,pal:pal.map(p=>hex(...p)),bars:[['إضاءة',m/255],['تباين',Math.min(1,sd/90)],['دفء',Math.max(.05,Math.min(1,.5+(sr-sb)/n/120))],['حيوية',Math.min(1,ss/n*2.5)]]};
+}
+function room(st,wall){const s=STY[st];
+ return `<svg viewBox="0 0 400 240" role="img" aria-label="معاينة الغرفة"><rect width="400" height="170" fill="${wall}"/><rect y="170" width="400" height="70" fill="${s.floor}"/>
+ ${st=='natural'?[...Array(6)].map((_,i)=>`<rect x="${20+i*14}" y="20" width="8" height="150" fill="#A9794D"/>`).join(''):''}
+ ${st=='classic'?'<rect x="250" y="35" width="70" height="90" rx="4" fill="none" stroke="#C9A24A" stroke-width="5"/>':'<rect x="250" y="40" width="80" height="60" fill="#fff" opacity=".7"/>'}
+ <rect x="90" y="120" width="170" height="60" rx="14" fill="${s.sofa}"/><rect x="100" y="100" width="150" height="34" rx="12" fill="${s.sofa}" opacity=".85"/>
+ <ellipse cx="175" cy="205" rx="45" ry="12" fill="#00000022"/><rect x="150" y="186" width="50" height="18" rx="6" fill="#8A6B4A"/>
+ <path d="M340 170V90" stroke="#2B3A32" stroke-width="4"/><path d="M325 90h30l-8-22h-14z" fill="#E6C77A"/>
+ <rect x="30" y="145" width="22" height="30" rx="4" fill="#B5694A"/><path d="M41 145c-18-20-10-38 0-48 10 10 18 28 0 48z" fill="#5E8A62"/></svg>`}
+
+const R={
+home(){return `<div class="top"><span class="logo">مساحتي</span></div>
+<div class="hero"><h1>صمّم مساحتك بذكاء: ألوان، أثاث، إضاءة وتنسيق عصري</h1><a class="btn" href="#scan">ابدأ التصميم</a></div>
+<div class="grid">${[['ألوان الجدران','<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/>'],['توزيع الأثاث','<rect x="3" y="4" width="8" height="12" rx="2"/><rect x="13" y="8" width="8" height="12" rx="2"/>'],['الإضاءة','<path d="M5 14a7 7 0 0 1 14 0zM12 14v5M9 19h6"/>'],['الديكور','<path d="M12 21v-9M12 12c-4 0-6-3-6-6 4 0 6 2 6 6zM12 14c3 0 5-2 5-5-3 0-5 2-5 5zM7 21h10"/>']].map(t=>`<button class="tile" onclick="location.hash='scan'"><svg viewBox="0 0 24 24">${t[1]}</svg>${t[0]}</button>`).join('')}</div>
+<div class="card" style="margin-top:14px"><h3 style="margin-top:0">جرّب مثالاً جاهزاً</h3><p style="color:var(--mute);margin-bottom:10px">غرفة جلوس صغيرة ومظلمة، شف كيف يحلل التطبيق مشكلتها ويقترح الحل.</p><button class="btn full" onclick="demo()">جرّب مثال الغرفة المظلمة</button></div><p class="empty">أو ارفع صورة غرفتك وخلّ التطبيق يحلل الإضاءة والألوان ويقترح عليك تصميماً مناسباً.</p>`},
+
+scan(){return `<h2>تحليل مساحتك</h2>
+<label class="drop" tabindex="0" for="f">${S.img?`<img src="${S.img.src}" alt="صورة الغرفة">`:'اضغط لالتقاط صورة أو رفعها<br><small>صوّر الغرفة من الزاوية بإضاءة واضحة</small>'}</label>
+<input id="f" type="file" accept="image/*" hidden>
+<div class="row" style="margin-top:12px"><div><label for="L">الطول (م)</label><input id="L" type="number" min="1" max="20" step=".5" value="${S.L}"></div><div><label for="W">العرض (م)</label><input id="W" type="number" min="1" max="20" step=".5" value="${S.W}"></div></div>
+${S.ok?'':'<div class="warn">الإضاءة أو الزاوية غير واضحة. صوّر الغرفة مرة ثانية من زاوية أوضح وفي ضوء كافٍ.</div>'}
+<button class="btn full" id="go" style="margin-top:14px" ${S.img?'':'disabled'}>تحليل المساحة</button>`},
+
+results(){const a=S.an;if(!a)return empty('ما فيه تحليل بعد. ابدأ برفع صورة غرفتك.');
+ const li=a.lum<70?0:a.lum>190?2:1;
+ return `<h2>نتائج التحليل</h2><div class="card"><h3 style="margin-top:0">${LIGHT[li][0]}</h3><div class="sw">${a.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+<h3>اختر النمط</h3><div class="chips">${Object.entries(STY).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${S.style==k}">${v.n}</button>`).join('')}</div></div>
+<div class="card"><h3 style="margin-top:0">مؤشرات التحليل</h3><div class="bars">${a.bars.map(b=>`<div><b style="height:${Math.round(b[1]*100)}%"></b><span>${b[0]}</span></div>`).join('')}</div><div class="cap"></div></div>
+${issues(a,S.L*S.W)}<a class="btn full" href="#recs">عرض التوصيات</a>`},
+
+recs(){const a=S.an;if(!a)return empty('حلّل غرفتك أولاً عشان تطلع لك التوصيات.');
+ const s=STY[S.style],li=a.lum<70?0:a.lum>190?2:1,area=S.L*S.W,sz=area<12?'صغيرة':area<25?'متوسطة':'كبيرة';
+ const wall=li==0?lighten(s.wall):s.wall;
+ const tip=area<12?'اختر أثاثاً بأرجل مرتفعة وابقِ الممرات مفتوحة، وضع المرآة قبالة النافذة.':area<25?'اجعل الكنبة مقابل مصدر الضوء الرئيسي واترك 90 سم للممر.':'قسّم الغرفة إلى منطقة جلوس ومنطقة تخزين باستخدام سجادة كبيرة.';
+ const tot=s.items.reduce((x,i)=>x+i[1],0);
+ return `<h2>تصميم ${s.n} مقترح</h2><div class="prev">${room(S.style,wall)}</div>
+<div class="card"><h3 style="margin-top:0">نصائح مقترحة (${area.toFixed(0)} م²، غرفة ${sz})</h3><ul class="tips">
+<li><b>لون الجدران:</b> <span style="color:${wall};text-shadow:0 0 1px var(--ink)">●</span> ${wall}</li><li><b>توزيع الأثاث:</b> ${tip}</li><li><b>الإضاءة:</b> ${LIGHT[li][1]}</li><li><b>الديكور:</b> ${s.decor}</li></ul></div>
+<div class="card"><h3 style="margin-top:0">القطع المقترحة</h3>${s.items.map(i=>`<div class="item"><span class="n">${i[0]}</span><span class="p">${i[1]} ر.س</span></div>`).join('')}<p style="margin-top:8px;color:var(--mute)">الميزانية التقديرية: ${tot} ر.س</p></div>
+${caseHTML(a,wall,li)}${plan(li,wall)}<div class="row"><button class="btn" id="save">حفظ التصميم وقائمة المشتريات</button><button class="btn ghost" onclick="location.hash='results'">تغيير النمط</button></div>`},
+
+saved(){const d=store.designs,c=store.cart,tot=c.filter(i=>!i.done).reduce((x,i)=>x+i.p,0);
+ return `<div class="card" style="text-align:center"><div style="font-size:34px">🪴</div><b>ملفي</b></div>
+<h3>تصاميمي المحفوظة</h3>${d.length?`<div class="mini">${d.map((x,i)=>`<div data-d="${i}" style="background-image:url(${x.th})" role="button" tabindex="0"><small>${x.n}</small></div>`).join('')}</div>`:'<p class="empty">ما حفظت تصاميم بعد.</p>'}
+<h3>قائمة المشتريات</h3><div class="card">${c.length?c.map((i,k)=>`<label class="item" style="color:var(--ink);margin:0"><input type="checkbox" data-c="${k}" ${i.done?'checked':''}><span class="n" style="${i.done?'text-decoration:line-through;opacity:.6':''}">${i.t}</span><span class="p">${i.p} ر.س</span></label>`).join('')+`<p style="margin-top:10px"><b>المتبقي: ${tot} ر.س</b></p><button class="btn ghost" id="clr" style="margin-top:8px">مسح القائمة</button>`:'<p class="empty">القائمة فاضية.</p>'}</div>`}
+};
+function empty(m){return `<p class="empty">${m}</p><a class="btn full" href="#scan">ابدأ بمسح الغرفة</a>`}
+function demo(){
+ const c=document.createElement('canvas');c.width=400;c.height=300;const x=c.getContext('2d');
+ x.fillStyle='#4d4944';x.fillRect(0,0,400,210);x.fillStyle='#3a3128';x.fillRect(0,210,400,90);
+ x.fillStyle='#8a8f93';x.fillRect(290,50,70,80);x.fillStyle='#2f2f33';x.fillRect(60,150,170,70);x.fillRect(70,125,150,40);
+ const im=new Image();im.onload=()=>{S.img=im;S.L=3;S.W=3.5;S.an=analyze(im);S.style='natural';S.demo=true;S.ok=true;location.hash='results'};im.src=c.toDataURL('image/png')}
+function issues(a,area){const o=[];
+ if(a.lum<70)o.push(['إضاءة ضعيفة','متوسط السطوع '+Math.round(a.lum/2.55)+'% وهو أقل من المناسب لغرف المعيشة (60% فأكثر)، فتبدو الغرفة أضيق وأثقل.']);
+ if(a.lum>190)o.push(['وهج زائد','الإضاءة قوية جداً وتسبب انعكاساً مزعجاً على الأسطح.']);
+ if(a.bars[1][1]<.35)o.push(['تباين منخفض','الأسطح متقاربة في الدرجة، فما يبرز أي عنصر في الغرفة.']);
+ if(a.bars[2][1]<.4)o.push(['ألوان باردة','الدرجات الرمادية والباردة تعطي إحساساً غير مريح في الجلوس.']);
+ if(area<12)o.push(['مساحة صغيرة',area.toFixed(1)+' م² فقط، ويحتاج الأثاث اختياراً دقيقاً.']);
+ if(!o.length)o.push(['ما فيه مشاكل واضحة','غرفتك في حالة جيدة، والتوصيات للتحسين فقط.']);
+ return `<div class="card"><h3 style="margin-top:0">المشاكل المكتشفة</h3><ul class="tips">${o.map(i=>`<li><b>${i[0]}:</b> ${i[1]}</li>`).join('')}</ul></div>`}
+function plan(li,wall){const wa=2*(S.L+S.W)*2.8*.85,pl=Math.ceil(wa*2/10);
+ const lp=['ركّب إضاءة على ثلاث طبقات: سقف 3000K بقوة 800 لومن، أباجورة أرضية 400 لومن بجانب الكنبة، وشريط LED خلف التلفزيون.','أضف أباجورة 400 لومن لزاوية القراءة واستخدم لمبات 3000K.','ركّب ستائر شفافة وخفف الإضاءة مساءً بلمبات 2700K.'][li];
+ return `<div class="card"><h3 style="margin-top:0">خطة التنفيذ</h3><ol class="tips"><li>ادهن الجدران بلون ${wall}: تحتاج نحو ${pl} لتر (وجهين)، وتكلفة تقديرية ${pl*45} ر.س.</li><li>رتّب القطع الكبيرة أولاً ثم السجادة.</li><li>${lp}</li><li>أضف الديكور في آخر خطوة.</li></ol></div>`}
+function caseHTML(a,wall,li){if(!S.demo)return '';
+ return `<div class="card"><h3 style="margin-top:0">مثال: غرفة جلوس صغيرة ومظلمة</h3><p style="color:var(--mute);margin-bottom:8px">صاحب الغرفة يشتكي إنها ضيقة وكئيبة حتى في النهار.</p><div class="grid"><div class="prev" style="margin:0">${room(S.style,'#4d4944')}</div><div class="prev" style="margin:0">${room(S.style,wall)}</div></div><p style="color:var(--mute)">قبل (يمين) وبعد (يسار)</p><ul class="tips"><li>جدران رمادية داكنة تمتص الضوء ← ${wall} أفتح بنحو 40%.</li><li>لا توجد إضاءة إلا من نافذة واحدة ← ثلاث طبقات إضاءة دافئة.</li><li>أثاث ثقيل داكن ← قطع بأرجل مرتفعة وألوان طبيعية فاتحة.</li><li>أرضية غامقة بلا سجادة ← سجادة جوت فاتحة تعكس الضوء.</li></ul></div>`}
+function lighten(h){const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16));return hex(...v.map(c=>c+(255-c)*.4))}
+
+function render(){
+ const r=(location.hash||'#home').slice(1);const k=R[r]?r:'home';
+ $('#app').innerHTML=R[k]();
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r==k)||a.removeAttribute('aria-current'));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.r==k)a.setAttribute('aria-current','page')});
+ window.scrollTo(0,0);bind(k);
+}
+function bind(k){
+ if(k=='scan'){
+  $('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{S.img=im;S.ok=true;render()};im.src=URL.createObjectURL(f)};
+  $('#go').onclick=()=>{S.L=+$('#L').value||4;S.W=+$('#W').value||4;const a=analyze(S.img);
+   if(a.lum<35||a.lum>235){S.ok=false;render();return}
+   S.an=a;S.ok=true;S.demo=false;location.hash='results'};
+ }
+ if(k=='results')document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.style=b.dataset.s;render()});
+ if(k=='recs'&&$('#save'))$('#save').onclick=()=>{
+  const s=STY[S.style],c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d');
+  if(S.img)x.drawImage(S.img,0,0,120,120);else{x.fillStyle=s.wall;x.fillRect(0,0,120,120)}
+  x.fillStyle=s.wall+'cc';x.fillRect(0,70,120,50);
+  store.designs.unshift({n:'تصميم '+s.n,th:c.toDataURL('image/jpeg',.6)});store.designs=store.designs.slice(0,6);
+  s.items.forEach(i=>store.cart.push({t:i[0],p:i[1],done:false}));persist();toast('تم الحفظ');location.hash='saved'};
+ if(k=='saved'){
+  document.querySelectorAll('[data-c]').forEach(b=>b.onchange=()=>{store.cart[+b.dataset.c].done=b.checked;persist();render()});
+  const cl=$('#clr');if(cl)cl.onclick=()=>{store.cart=[];persist();render()};
+ }
+}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
